@@ -45,7 +45,7 @@ def buildParser ()->argparse.ArgumentParser:
     parser.add_argument("-p", help="define que a seguir virão portas", type=parse_portas, default=[1, 1024])
     parser.add_argument("--timeout", type=float ,help="tempo por porta, com casas decimais, em segudos", default=1.0)
     parser.add_argument("-v", help="Mostra todas as portas", action="store_true")    
-    parser.add_argument("--banner")
+    parser.add_argument("--banner", type=bool)
     return parser
 
 def run(argv):
@@ -57,7 +57,6 @@ def run(argv):
     for p in (args.p):
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-                socket.socket(socket.AF_INET, socket.SOCK_STREAM)
                 sock.connect((args.target, p))
                 sock.settimeout(args.timeout)
                 data = sock.recvfrom(8096)
