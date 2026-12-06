@@ -66,7 +66,7 @@ def run(argv):
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
                 sock.connect((args.target, p))
                 sock.settimeout(args.timeout)
-                data = sock.recvfrom(8096)
+                data = sock.recv(8096)
                 print(data)
         except ConnectionRefusedError:
             if args.v:
