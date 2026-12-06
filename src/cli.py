@@ -1,5 +1,7 @@
 import argparse
 import socket
+import sys
+from src.target import target
 def parse_portas(raw_ports: str) -> list[int]:
     texto = raw_ports.strip()
 
@@ -51,6 +53,11 @@ def buildParser ()->argparse.ArgumentParser:
 def run(argv):
     parse = buildParser()
     args = parse.parse_args(argv)
+    try:
+        if not target(args.target):
+            sys.exit(1)
+    except ValueError:
+        print("ERRo")
     print ("hi")
     print (args)
     
