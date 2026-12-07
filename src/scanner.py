@@ -10,8 +10,9 @@ def scanner(ip, port, ifBanner, timeout):
             try:
                 data = sock.recv(8096)
                 return (data if data else None, True)
-            except TimeoutError:
+            except TimeoutError or ConnectionRefusedError:
                 return (None, True)
+
     except OSError:
         print("OS error in scanner")
         return (None, False)
