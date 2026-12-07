@@ -1,5 +1,5 @@
 import argparse
-import socket
+from src.scanner import scanner
 import sys
 from src.target import target
 def parse_portas(raw_ports: str) -> list[int]:
@@ -62,18 +62,4 @@ def run(argv):
     print (args)
     
     for p in (args.p):
-        try:
-            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-                sock.connect((args.target, p))
-                sock.settimeout(args.timeout)
-                data = sock.recv(8096)
-                print(data)
-        except ConnectionRefusedError:
-            if args.v:
-                print(f"[FECHADA] {args.target}: {p}")
-        except TimeoutError:
-            if args.v:
-                print(f"[TIMEOUT]{args.target}: {p} ")
-        except OSError as exc:
-            if args.v:
-                print (f"[ERRO]{args.target}: {p} - {exc}")
+        scanner(args.target, p, args.banner, args.timeout)
