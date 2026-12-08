@@ -6,7 +6,10 @@ def scanner(ip, port, ifBanner, timeout):
             sock.connect((ip, port))
         except ConnectionRefusedError as exc:
             return (None, False, "FECHADO", exc)
-
+        except TimeoutError as exc:
+            return (None, False, "TIMEOUT", exc)
+        except OSError as exc:
+            return (None, False, "ERROR", exc)
         if not ifBanner:
             return (None, False, "ABERTO")
         try:
